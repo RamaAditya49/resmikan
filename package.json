@@ -1,0 +1,38 @@
+{
+  "name": "resmikan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Layar peresmian yang dikendalikan dari papan ketik, bukan video.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "playwright test --workers=4",
+    "gif": "node alat/rekam-gif.mjs",
+    "rapi": "prettier --write \"src/**/*.{js,jsx}\" \"alat/*.mjs\" \"uji/*.mjs\" playwright.config.mjs vite.config.js"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 150,
+    "trailingComma": "none"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/caprasimo": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/marcellus": "^5.3.1",
+    "@fontsource/syne": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "gifsicle": "^7.0.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

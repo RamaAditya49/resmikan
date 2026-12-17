@@ -1,0 +1,20 @@
+/* Huruf ikut dibungkus ke dalam aplikasi, jadi tetap benar tanpa internet. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/bricolage-grotesque/latin-500.css';
+@import '@fontsource/bricolage-grotesque/latin-700.css';
+@import '@fontsource/bricolage-grotesque/latin-800.css';
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/syne/latin-600.css';
+@import '@fontsource/syne/latin-800.css';
+@import '@fontsource/yeseva-one/latin-400.css';
+@import '@fontsource/caprasimo/latin-400.css';
+
+body { margin: 0; background: #121315; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f4f1ec; outline-offset: 2px; }
+main:focus { outline: none; }
+@keyframes isi { from { width: 0; } to { width: 100%; } }
