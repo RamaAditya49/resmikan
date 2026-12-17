@@ -7,7 +7,7 @@ Bukan video. Operator mengendalikannya dari papan ketik, atau tamu menyentuh lay
 
 <img src="docs/gif/komando.gif" width="760" alt="Tema Ruang komando: lima telapak tangan dipindai satu per satu, hitungan mundur 3, 2, 1, lalu gedung hologram terbangun di layar">
 
-[Pilih tema](#pilih-tema) · [Mulai](#mulai-dalam-3-langkah) · [Tombol](#tombol-pintas) · [Ubah isinya](#ubah-isinya) · [Hari acara](#di-hari-acara)
+[Pilih tema](#pilih-tema) · [Mulai](#mulai-dalam-3-langkah) · [Layar LED](#layar-led-terpisah) · [Tombol](#tombol-pintas) · [Ubah isinya](#ubah-isinya) · [Hari acara](#di-hari-acara) · [Lisensi](#lisensi)
 
 </div>
 
@@ -21,6 +21,7 @@ Bukan video. Operator mengendalikannya dari papan ketik, atau tamu menyentuh lay
 | Tamu menempelkan tangan tidak serempak | Efek sudah jalan duluan | Tiap tangan menyala saat tangan itu menempel |
 | Satu pejabat batal hadir | Video harus dibuat ulang | Tekan `Shift` + angka, tempatnya hilang |
 | MC mengulang hitungan | Tidak bisa mundur | `Backspace` |
+| Operator perlu tahu tahap berikutnya | Menebak dari durasi video | Meja operator tampil di laptop, tamu hanya melihat layar |
 | Nama gedung berubah pagi itu | Edit dan render ulang | Ketik nama baru, langsung tampil |
 
 ## Pilih tema
@@ -44,7 +45,11 @@ Tekan `T` untuk berganti tema. Semua tema memakai tombol dan urutan acara yang s
 
 ## Mulai dalam 3 langkah
 
-Siapkan [Node.js](https://nodejs.org) 22.12 atau lebih baru dan Google Chrome.
+Siapkan [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22.12 atau lebih baru, dan Google Chrome.
+
+```bash
+git clone https://github.com/RamaAditya49/resmikan.git && cd resmikan
+```
 
 ```bash
 npm install
@@ -79,6 +84,24 @@ Layar pindah tahap hanya saat operator menekan tombol. Tidak ada tahap yang berj
 
 <img src="docs/gif/konsol.gif" width="760" alt="Meja operator: layar panggung di kiri, urutan acara dan pemilih tema di kanan, daftar tangan di bawah">
 
+## Layar LED terpisah
+
+Operator melihat meja kendali di laptop. Tamu hanya melihat layar acara di LED.
+
+<img src="docs/gif/led.gif" width="900" alt="Dua jendela berjalan bersama: meja operator di laptop sebelah kiri, layar acara penuh di LED sebelah kanan">
+
+1. Sambungkan LED, lalu atur layar Windows ke mode **Perluas**: tekan `Windows` + `P`, pilih **Perluas**.
+2. Buka `index.html` di laptop, lalu tekan `L`.
+3. Pilih **Izinkan** kalau Chrome meminta izin. Jendela baru muncul di LED.
+4. Tekan `L` sekali lagi. Layar LED menjadi penuh.
+
+| Kejadian | Yang terjadi |
+|---|---|
+| Tamu menyentuh LED yang punya bingkai sentuh | Tangan itu menyala di LED dan di meja operator |
+| Tombol ditekan saat jendela LED aktif | Tetap jalan, sama seperti dari meja operator |
+| Jendela LED tertutup | Meja operator memberi tahu. Tekan `L`, layar kembali ke tahap yang sama |
+| Meja operator termuat ulang di tengah acara | LED tidak berubah. Meja melanjutkan dari tahap terakhir |
+
 ## Tombol pintas
 
 | Tombol | Fungsi |
@@ -89,6 +112,7 @@ Layar pindah tahap hanya saat operator menekan tombol. Tidak ada tahap yang berj
 | `A` | Semua tangan menempel sekaligus |
 | `Backspace`, `←`, atau `PageUp` | Mundur satu langkah |
 | `Enter` | Lompati yang belum menempel, atau langsung ke puncak |
+| `L` | Buka layar LED. Tekan lagi supaya penuh |
 | `T` | Ganti tema. Terkunci saat Tahan dan Hitung |
 | `H` | Tampilkan layar saja. `Esc` untuk kembali |
 | `B` atau `.` | Gelapkan layar. Tekan lagi untuk menyalakan |
@@ -131,11 +155,13 @@ Panduan lengkap dengan contoh: **[docs/PANDUAN-UBAH.md](docs/PANDUAN-UBAH.md)**
 
 1. Salin folder `dist` ke laptop utama dan laptop cadangan.
 2. Cabut internet, lalu buka `index.html`. Pastikan tulisan dan gambar muncul.
-3. Sambungkan laptop ke LED. Atur tampilan layar ke mode cermin.
+3. Sambungkan laptop ke LED, lalu [buka layar LED](#layar-led-terpisah) dengan `L`.
 4. Matikan mode tidur, notifikasi, dan pembaruan otomatis.
 5. Latihan satu putaran penuh bersama MC. Tahan `R` untuk kembali ke awal.
-6. Tekan `F11` untuk layar penuh, lalu `H` untuk menyembunyikan meja operator.
+6. Pastikan tombol `L` di meja operator bertuliskan "Layar LED tampil penuh".
 7. Duduk di tempat yang bisa melihat tangan tamu. Tekan angka tepat saat tangan menyentuh layar.
+
+**Rencana cadangan.** Kalau layar kedua tidak terbaca, atur Windows ke mode **Duplikat**. Tekan `F11`, lalu `H`. Laptop dan LED menampilkan layar acara yang sama.
 
 > [!IMPORTANT]
 > Aplikasi ini sudah diuji dari awal sampai akhir di Chrome. Aplikasi ini belum diuji di LED panggung dan bingkai sentuh asli. Lakukan gladi di alat yang sama dengan hari acara.
@@ -153,6 +179,8 @@ Panduan lengkap dengan contoh: **[docs/PANDUAN-UBAH.md](docs/PANDUAN-UBAH.md)**
 ```
 public/acara.js          pengaturan acara
 src/Konsol.jsx           meja operator, urutan acara, tombol, suara
+src/LayarLed.jsx         jendela layar LED
+src/layar/Layar.jsx      memilih penggambar sesuai tema
 src/layar/LayarTema.jsx  penggambar tema berbasis gambar
 src/layar/CapTangan.jsx  penggambar tema Cap tangan
 src/layar/bentuk.js      bentuk dan letak tangan
@@ -160,3 +188,20 @@ src/layar/tema/          satu berkas untuk tiap tema
 src/gambar/              gambar latar tiap tema
 docs/PANDUAN-UBAH.md     panduan mengubah isi dan desain
 ```
+
+Punya tema baru atau perbaikan? Kirim pull request. Jalankan `npm test` dulu, dan pakai nama contoh, bukan nama pejabat atau acara asli.
+
+## Lisensi
+
+Resmikan bebas dipakai, diubah, dibagikan, dan dijual dengan lisensi [Apache 2.0](LICENSE). Syaratnya satu: **cantumkan sumbernya**.
+
+Salin cantuman ini saat Anda membagikan aplikasi, kode, atau hasil ubahannya:
+
+```
+Memakai Resmikan karya Rama Aditya
+https://github.com/RamaAditya49/resmikan
+```
+
+Taruh di README, halaman "Tentang", atau dokumen yang ikut dibagikan, dan sertakan berkas [NOTICE](NOTICE). Untuk acara, cantumkan juga di susunan acara atau layar penutup kalau memungkinkan.
+
+Huruf dan pustaka pihak lain memakai lisensinya masing-masing. Daftarnya ada di [NOTICE](NOTICE).

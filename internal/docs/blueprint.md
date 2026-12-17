@@ -18,7 +18,7 @@ Pengguna utamanya operator acara. Aplikasi ini menggantikan video yang tidak bis
 | Tahap | Prototipe |
 | URL produksi | Belum ada. |
 | URL staging | Belum ada. |
-| Repo | RamaAditya49/resmikan, privat |
+| Repo | [RamaAditya49/resmikan](https://github.com/RamaAditya49/resmikan), publik, lisensi Apache 2.0 |
 
 ## Peta sistem
 
@@ -28,7 +28,10 @@ flowchart LR
   sentuh[Sentuhan layar, opsional] --> konsol
   acara[acara.js] --> konsol
   konsol --> tema[LayarTema.jsx dan CapTangan.jsx]
-  tema --> led[Layar LED]
+  tema --> pratinjau[Pratinjau di laptop]
+  konsol <-->|postMessage| ledjsx[LayarLed.jsx: jendela LED]
+  ledjsx --> tema2[Penggambar tema yang sama]
+  tema2 --> led[Layar LED]
 ```
 
 ## Stack
@@ -46,10 +49,11 @@ flowchart LR
 |------|-----|
 | `public/acara.js` | Pengaturan acara. Bisa diubah tanpa build |
 | `src/Konsol.jsx` | Tahap acara, tombol pintas, suara, meja operator |
+| `src/LayarLed.jsx` | Jendela LED, dibuka dengan `?layar=led`. Keadaan acara tetap dipegang `Konsol.jsx` |
 | `src/layar/` | Penggambar layar, bentuk tangan, dan berkas tema |
 | `src/gambar/` | Gambar latar tiap tema |
 | `alat/rekam-gif.mjs` | Perekam GIF untuk README |
-| `uji/alur.spec.mjs` | Test alur acara |
+| `uji/` | Test alur acara, jendela LED, dan layar kedua |
 | `docs/PANDUAN-UBAH.md` | Panduan mengubah isi dan desain |
 
 ## Lingkungan dan deploy
@@ -62,9 +66,9 @@ flowchart LR
 
 | Tujuan | Perintah | Jalan di |
 |--------|----------|----------|
-| Build | `npm run build` | server-ci |
-| Test | `npm test` | server-ci |
-| Rekam GIF | `npm run gif` | server-ci |
+| Build | `npm run build` | Mesin build |
+| Test | `npm test` | Mesin build |
+| Rekam GIF | `npm run gif` | Mesin build |
 
 ## Integrasi luar
 
@@ -74,9 +78,8 @@ flowchart LR
 
 ## Pertanyaan terbuka
 
-- TBD: Apakah operator butuh jendela terpisah, supaya meja operator tampil di laptop dan layar tampil di LED?
 - TBD: Berapa bingkai per detik di laptop dan LED yang dipakai pada hari acara?
 
 ## Sumber fakta
 
-- `package.json`, `vite.config.js`, `src/`, `uji/alur.spec.mjs`
+- `package.json`, `vite.config.js`, `src/`, `uji/`

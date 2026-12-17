@@ -26,13 +26,14 @@ Rama meminta layar yang tampil lebih megah dan bisa dikendalikan dengan tombol p
 
 ## Model bisnis
 
-TBD: jasa per acara, sewa alat, atau produk berlangganan.
+Sumber terbuka dengan lisensi Apache 2.0. Siapa pun boleh memakai, mengubah, dan menjualnya dengan mencantumkan sumber.
 
 ## Aturan bisnis
 
 | ID | Aturan | Sumber |
 |----|--------|--------|
 | BR-001 | Hasil riset tidak disimpan di repo ini | Rama, 2026-12-17 |
+| BR-003 | Pemakai wajib mencantumkan sumber ke repo ini saat membagikan aplikasi, kode, atau hasil ubahannya | Rama, 2026-12-17 |
 | BR-002 | Contoh memakai jabatan dan gedung rekaan, bukan klien atau pejabat asli | Aturan kerja Rama |
 
 ## KPI
@@ -51,7 +52,6 @@ TBD: jasa per acara, sewa alat, atau produk berlangganan.
 
 ## Pertanyaan terbuka
 
-- TBD: Apa model bisnis dan harga untuk acara pertama?
 - TBD: Siapa operator untuk acara pertama?
 
 ## Sumber fakta

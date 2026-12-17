@@ -1,30 +1,6 @@
 // Membuka hasil build langsung dari berkas, tanpa server dan tanpa internet, seperti di hari acara.
 import { test, expect } from '@playwright/test';
-import { cp, mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
-
-const dist = resolve('dist');
-const tahap = (page) => page.locator('h1');
-
-async function buka(page, { folder = dist, query = '' } = {}) {
-  const masalah = [];
-  page.on('console', (m) => m.type() === 'error' && masalah.push(m.text()));
-  page.on('pageerror', (e) => masalah.push(String(e)));
-  page.on('request', (r) => /^https?:/.test(r.url()) && masalah.push('memakai internet: ' + r.url()));
-  await page.context().setOffline(true);
-  await page.goto(pathToFileURL(join(folder, 'index.html')).href + '?kehalusan=0.4' + query);
-  await expect(tahap(page)).toHaveText('Siaga');
-  await page.locator('main').focus();
-  return masalah;
-}
-async function denganPengaturan(isi) {
-  const folder = await mkdtemp(join(tmpdir(), 'resmikan-'));
-  await cp(dist, folder, { recursive: true });
-  await writeFile(join(folder, 'acara.js'), 'window.ACARA = ' + JSON.stringify(isi));
-  return folder;
-}
+import { buka, denganPengaturan, tahap } from './bantu.mjs';
 
 for (const tema of ['komando', 'fajar', 'laut', 'songket', 'taman', 'cap']) {
   test('acara penuh memakai tema ' + tema, async ({ page }) => {

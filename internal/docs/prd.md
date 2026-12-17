@@ -33,11 +33,11 @@ Video peresmian berjalan menurut waktunya sendiri. Operator tidak bisa menunggu 
 | F-02 | Enam tema layar | must | live | FR-004, FR-005 |
 | F-03 | Pengaturan lewat `acara.js` | must | live | FR-006, FR-007 |
 | F-04 | Gelapkan layar dan tampilkan layar saja | must | live | FR-008 |
-| F-05 | Jendela layar terpisah untuk LED | should | planned | Belum ada |
+| F-05 | Jendela layar terpisah untuk LED | should | live | FR-009 sampai FR-015 |
 
 ## Alur pengguna utama
 
-1. Operator membuka `index.html` dan menampilkan layar saja.
+1. Operator membuka `index.html`, lalu menekan `L` dua kali untuk menampilkan layar LED penuh.
 2. Operator menekan `Spasi` saat tamu maju, lalu menekan angka saat tangan menempel.
 3. Operator menekan `Spasi` untuk hitungan, puncak, dan mode foto.
 
@@ -58,11 +58,11 @@ Video peresmian berjalan menurut waktunya sendiri. Operator tidak bisa menunggu 
 
 | Milestone | Isi | Target tanggal | Status |
 |-----------|-----|----------------|--------|
-| 0.1.0 | F-01 sampai F-04 | 2026-12-17 | selesai |
+| 0.1.0 | F-01 sampai F-05 | 2026-12-17 | selesai |
 
 ## Pertanyaan terbuka
 
-- TBD: Apakah F-05 wajib sebelum acara pertama?
+- TBD: Apakah perlu lebih dari satu layar LED dalam satu acara?
 
 ## Sumber fakta
 

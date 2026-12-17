@@ -399,7 +399,10 @@ export default class CapTangan extends React.Component {
       this.catPenuh = null;
       this.pos = posisi(this.jumlah);
     }
-    const langsung = this.mq.matches;
+    // layar LED yang baru tersambung langsung menampilkan hasil akhir tahap ini, tanpa memutar ulang
+    const awal = !this.sudahSinkron;
+    this.sudahSinkron = true;
+    const langsung = this.mq.matches || (awal && !!this.props.langsung);
     k.tempat.forEach((t, i) => {
       const ada = this.tangan[i];
       if (t.status === 'cap' && !ada)
@@ -418,13 +421,22 @@ export default class CapTangan extends React.Component {
         };
     } else this.angka = null;
     // bahan puncak disiapkan selagi layar menahan, supaya aba-aba terakhir langsung dijawab
-    if (k.fase === 'tahan' && !this.siap)
-      this.siap = setTimeout(() => {
-        if (this.hidup) {
-          this.siapkanPuncak(this.k.acara);
-          Array.from({ length: acara.hitungMulai }, (_, i) => i + 1).forEach((n) => this.ambilAngka(n));
-        }
-      }, 1500);
+    // satu pekerjaan tiap ketukan jam, supaya dua jendela yang berbagi satu prosesor tidak tersendat
+    if (k.fase === 'tahan' && !this.siap) {
+      const kerja = [
+        () => {
+          if (!this.catPenuh) this.catPenuh = this.buatCatPenuh(this.w);
+        },
+        () => this.siapkanPuncak(this.k.acara),
+        ...Array.from({ length: acara.hitungMulai }, (_, i) => i + 1).map((n) => () => this.ambilAngka(n))
+      ];
+      const jalan = () => {
+        if (!this.hidup) return;
+        kerja.shift()();
+        if (kerja.length) this.siap = setTimeout(jalan, 120);
+      };
+      this.siap = setTimeout(jalan, 1500);
+    }
     if (k.fase === 'siaga' || k.fase === 'tempel') {
       clearTimeout(this.siap);
       this.siap = null;
@@ -494,6 +506,12 @@ export default class CapTangan extends React.Component {
   }
   gambar(kini) {
     if (!this.hidup || !this.kanvas) return;
+    // pratinjau hemat cukup 30 bingkai per detik
+    if (this.props.hemat && this.terakhir && kini - this.terakhir < 30) {
+      this.rafId = requestAnimationFrame((t) => this.gambar(t));
+      return;
+    }
+    this.terakhir = kini;
     const g = this.kanvas.getContext('2d'),
       S = this.S,
       k = this.k,

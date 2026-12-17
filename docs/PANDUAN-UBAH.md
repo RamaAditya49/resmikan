@@ -27,6 +27,8 @@ Ada masalah? Lihat [13. Kalau ada yang salah](#13-kalau-ada-yang-salah).
 > [!WARNING]
 > Perubahan di meja operator hilang saat halaman dimuat ulang. Tulis juga di `acara.js` kalau perubahan itu harus bertahan.
 
+Layar LED yang sedang terbuka ikut berubah, baik dari meja operator maupun dari `acara.js`. Muat ulang meja operator hanya saat Siaga. Kalau acara sedang berjalan, tahan `R` dulu.
+
 ### Berkas `acara.js` yang mana?
 
 - **Laptop acara:** ubah `acara.js` di sebelah `index.html`.
@@ -449,6 +451,8 @@ npm run build
 npm run gif
 ```
 
+Perintah itu juga merekam meja operator (`konsol`) dan dua jendela bersama (`led`).
+
 Untuk satu tema saja:
 
 ```bash
@@ -465,6 +469,10 @@ Untuk tema baru, tulis kodenya dengan cara yang sama: `npm run gif -- gedung`.
 |---|---|---|
 | Isi `acara.js` tidak berubah di layar | Halaman belum dimuat ulang, atau berkas yang diubah salah | Tekan `Ctrl` + `R`. Ubah berkas di sebelah `index.html` yang dibuka |
 | Semua isi kembali ke bawaan | Ada tanda kutip atau koma yang hilang di `acara.js` | Bandingkan dengan contoh di bagian 1 |
+| `L` tidak membuka jendela | Chrome menahan pop-up | Klik ikon pop-up di ujung kanan kolom alamat, pilih izinkan, lalu tekan `L` lagi |
+| Jendela LED muncul di laptop | Windows memakai mode Duplikat, atau izin layar kedua ditolak | Tekan `Windows` + `P`, pilih Perluas. Atau geser jendela itu ke LED, lalu tekan `L` |
+| Layar LED tidak penuh | Jendela LED belum menerima tombol | Klik sekali di jendela LED, atau tekan `L` sekali lagi |
+| Layar LED berhenti bergerak | Jendela lain menutupi layar LED | Tekan `L` di meja operator |
 | Tombol tidak berfungsi | Kursor masih di kolom tulisan | Tekan `Esc` atau klik area kosong |
 | `T` tidak mengganti tema | Tema terkunci saat Tahan dan Hitung | Tekan `Backspace` sampai Tempel tangan |
 | Gerakan tersendat | Kartu grafis laptop lemah | Isi `kehalusan: 0.5`. Cabut mode hemat daya |

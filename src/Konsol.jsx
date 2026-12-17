@@ -2,8 +2,21 @@
 import React from 'react';
 import { acara } from './acara.js';
 import { daftarTema, cariTema } from './layar/tema/index.js';
-import LayarTema from './layar/LayarTema.jsx';
-import CapTangan from './layar/CapTangan.jsx';
+import Layar from './layar/Layar.jsx';
+
+const FASE = ['siaga', 'tempel', 'tahan', 'hitung', 'puncak', 'foto'];
+const STATUS_TANGAN = ['kosong', 'cap', 'absen'];
+const bulat = (n, min, maks) => Number.isInteger(n) && n >= min && n <= maks;
+// tulisan tombol LED menurut status jendela LED
+const TOMBOL_LED = {
+  belum: 'Buka layar LED',
+  membuka: 'Membuka layar LED',
+  jendela: 'Penuhkan layar LED',
+  penuh: 'Layar LED tampil penuh',
+  tertutup: 'Tampilkan lagi layar LED',
+  macet: 'Muat ulang layar LED',
+  putus: 'Buka lagi layar LED'
+};
 
 export default class Konsol extends React.Component {
   state = {
@@ -13,6 +26,7 @@ export default class Konsol extends React.Component {
     jumlah: acara.jumlahTangan,
     acara: acara.judul,
     gelap: false,
+    led: 'belum',
     penuh: acara.layarSaja,
     suara: acara.suara,
     menahan: false,
@@ -30,10 +44,30 @@ export default class Konsol extends React.Component {
   componentDidMount() {
     this.klik = () => this.fokus();
     if (this.akar) this.akar.addEventListener('pointerup', this.klik);
+    this.terimaLed = (e) => this.sambungLed(e);
+    this.sebelumTutup = (e) => {
+      // hanya bila LED tersambung dan acara sudah berjalan
+      if (this.terhubung() && this.kini.fase !== 'siaga') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    this.hilangFokus = () => this.batalUlang();
+    window.addEventListener('message', this.terimaLed);
+    window.addEventListener('beforeunload', this.sebelumTutup);
+    window.addEventListener('blur', this.hilangFokus);
+    this.jamLed = setInterval(() => this.periksaLed(), 500);
+  }
+  componentDidUpdate() {
+    this.kirimKeadaan();
   }
   componentWillUnmount() {
     clearTimeout(this.jam);
+    clearInterval(this.jamLed);
     if (this.akar) this.akar.removeEventListener('pointerup', this.klik);
+    window.removeEventListener('message', this.terimaLed);
+    window.removeEventListener('beforeunload', this.sebelumTutup);
+    window.removeEventListener('blur', this.hilangFokus);
     if (this.ac) this.ac.close();
   }
   // sesudah klik, kembalikan fokus ke konsol supaya shortcut selalu hidup
@@ -200,6 +234,7 @@ export default class Konsol extends React.Component {
           m: () => this.atur({ suara: !this.kini.suara }),
           t: () => this.gantiTema(),
           h: () => this.atur({ penuh: !this.kini.penuh }),
+          l: () => this.bukaLed(),
           escape: () => this.atur({ penuh: false }),
           r: () => this.mulaiUlang()
         }[k];
@@ -209,6 +244,186 @@ export default class Konsol extends React.Component {
   }
   lepas(e) {
     if (e.key.toLowerCase() === 'r' || (e.target.dataset && e.target.dataset.ulang)) this.batalUlang();
+  }
+
+  // ---------- jendela LED: layar acara di jendela kedua, meja ini tetap pemegang keadaan ----------
+  terhubung() {
+    return !!this.led && !this.led.closed && !!this.ledHadir;
+  }
+  async bukaLed() {
+    if (this.ledMenunggu) return;
+    const st = this.kini.led,
+      ada = this.led && !this.led.closed;
+    if (ada && (st === 'jendela' || st === 'membuka' || st === 'tertutup')) {
+      try {
+        this.led.focus();
+      } catch (err) {
+        /* fokus ditolak: jendela tetap ada */
+      }
+      return this.atur({ pesan: 'Tekan L sekali lagi supaya layar LED penuh.' });
+    }
+    if (ada && st === 'penuh') return this.atur({ pesan: 'Layar LED sudah tampil penuh.' });
+    let fitur = 'popup,width=1280,height=720',
+      kedua = false,
+      tunggu = false;
+    this.ledMenunggu = true;
+    try {
+      if (window.screen.isExtended && window.getScreenDetails) {
+        try {
+          const izin = await navigator.permissions.query({ name: 'window-management' });
+          if (izin.state === 'prompt') {
+            tunggu = true;
+            this.atur({ pesan: 'Pilih Izinkan supaya layar LED langsung muncul di layar kedua.' });
+          }
+        } catch (err) {
+          /* status izin tidak terbaca: lanjut saja */
+        }
+        try {
+          const d = await window.getScreenDetails(),
+            lain = d.screens.filter((x) => x !== d.currentScreen),
+            pilih = lain.find((x) => !x.isInternal) || lain[0];
+          if (pilih) {
+            kedua = true;
+            fitur = `popup,left=${pilih.availLeft},top=${pilih.availTop},width=${pilih.availWidth},height=${pilih.availHeight}`;
+          }
+        } catch (err) {
+          /* izin ditolak: jendela muncul di layar ini */
+        }
+      }
+      let w = null;
+      try {
+        w = window.open(window.location.href.split(/[?#]/)[0] + '?layar=led', 'resmikan-led', fitur);
+      } catch (err) {
+        w = null;
+      }
+      if (!w) {
+        return this.atur({
+          pesan: tunggu
+            ? 'Tekan L sekali lagi untuk membuka layar LED.'
+            : 'Chrome menahan jendela LED. Izinkan pop-up di ujung kanan kolom alamat, lalu tekan L lagi.'
+        });
+      }
+      this.led = w;
+      this.ledHadir = false;
+      this.ledJson = null;
+      this.ledSepi = 0;
+      this.ledTampak = true;
+      this.atur({
+        led: 'membuka',
+        pesan: kedua ? 'Layar LED terbuka. Tekan L sekali lagi supaya penuh.' : 'Geser jendela baru ke LED, lalu tekan L supaya penuh.'
+      });
+    } finally {
+      this.ledMenunggu = false;
+    }
+  }
+  kirimKeadaan(paksa) {
+    if (!this.terhubung()) return;
+    const s = this.kini,
+      k = { tema: s.tema, fase: s.fase, hitung: s.hitung, jumlah: s.jumlah, acara: s.acara, gelap: s.gelap, orang: s.orang },
+      j = JSON.stringify([k, acara]);
+    if (!paksa && j === this.ledJson) return;
+    this.ledJson = j;
+    try {
+      this.led.postMessage({ resmikan: 1, jenis: 'keadaan', keadaan: k, pengaturan: acara }, '*');
+    } catch (err) {
+      /* jendela LED tidak bisa dijangkau: pemeriksaan berkala yang melaporkannya */
+    }
+  }
+  // keadaan dari LED yang sudah jalan, diambil hanya bila bentuknya dikenal
+  keadaanDikenal(k) {
+    const u = {};
+    if (!k || typeof k !== 'object') return u;
+    if (daftarTema.some((t) => t.id === k.tema)) u.tema = k.tema;
+    if (FASE.includes(k.fase)) u.fase = k.fase;
+    if (bulat(k.hitung, 1, 9)) u.hitung = k.hitung;
+    if (bulat(k.jumlah, 1, 8)) u.jumlah = k.jumlah;
+    if (typeof k.acara === 'string') u.acara = k.acara;
+    if (typeof k.gelap === 'boolean') u.gelap = k.gelap;
+    if (Array.isArray(k.orang) && k.orang.length === 8 && k.orang.every((o) => o && typeof o.nama === 'string' && STATUS_TANGAN.includes(o.status)))
+      u.orang = k.orang.map((o) => ({ nama: o.nama, status: o.status }));
+    return u;
+  }
+  sambungLed(e) {
+    const m = e.data;
+    if (!m || m.resmikan !== 1 || typeof m.jenis !== 'string') return;
+    let sah = false;
+    try {
+      sah = !!e.source && e.source.opener === window;
+    } catch (err) {
+      sah = false;
+    }
+    if (!sah) return;
+    if (m.jenis === 'hadir') return this.hadirLed(e.source, m);
+    if (e.source !== this.led || !this.ledHadir) return;
+    if (m.jenis === 'sentuh') {
+      if (bulat(m.i, 0, 7) && this.kini.orang[m.i].status === 'kosong') this.ubah(m.i, 'cap');
+      return;
+    }
+    if ((m.jenis === 'tekan' || m.jenis === 'lepas') && typeof m.key === 'string' && typeof m.code === 'string' && this.akar) {
+      // sama seperti tombol yang ditekan di meja ini, apa pun yang sedang berfokus di sini
+      const semu = {
+        key: m.key,
+        code: m.code,
+        shiftKey: m.shiftKey === true,
+        repeat: m.repeat === true,
+        ctrlKey: false,
+        metaKey: false,
+        altKey: false,
+        target: this.akar,
+        preventDefault: () => {}
+      };
+      if (m.jenis === 'tekan') this.tekan(semu);
+      else this.lepas(semu);
+    }
+  }
+  hadirLed(sumber, m) {
+    if (typeof m.penuh !== 'boolean' || typeof m.tampak !== 'boolean') return;
+    if (sumber.closed) return; // pesan terlambat dari jendela yang sudah ditutup
+    if (this.led && !this.led.closed && sumber !== this.led) return; // hanya satu LED
+    const baru = !this.led || this.led.closed || !this.ledHadir || sumber !== this.led;
+    this.led = sumber;
+    this.ledHadir = true;
+    this.ledSepi = 0;
+    this.ledTampak = m.tampak;
+    const ubahan = {},
+      s = this.kini,
+      status = !m.tampak ? 'tertutup' : m.penuh ? 'penuh' : 'jendela';
+    let pesan;
+    if (baru) {
+      this.ledJson = null;
+      if (m.keadaan && m.keadaan.fase !== 'siaga' && this.terbaru === undefined) {
+        Object.assign(ubahan, this.keadaanDikenal(m.keadaan));
+        pesan = 'Acara dilanjutkan dari tahap terakhir. Tahan R untuk kembali ke awal.';
+        if (m.penuh) this.ledPernahPenuh = true;
+      }
+    }
+    if (status !== s.led) {
+      ubahan.led = status;
+      if (pesan === undefined) {
+        if (status === 'tertutup') pesan = 'Layar LED tertutup jendela lain. Tekan L untuk menampilkannya.';
+        else if (status === 'penuh' && !this.ledPernahPenuh) pesan = 'Layar LED tampil penuh. Semua tombol tetap jalan dari meja ini.';
+        else if (s.led === 'tertutup' || s.led === 'macet' || s.led === 'putus') pesan = '';
+      }
+      if (status === 'penuh') this.ledPernahPenuh = true;
+    }
+    if (pesan !== undefined) ubahan.pesan = pesan;
+    if (Object.keys(ubahan).length) this.atur(ubahan);
+    // LED yang baru tersambung atau baru dimuat ulang belum punya gambar: kirim keadaan sekarang
+    if (baru || m.keadaan === null) this.kirimKeadaan(true);
+  }
+  periksaLed() {
+    if (!this.led) return;
+    const s = this.kini;
+    if (this.led.closed) {
+      this.led = null;
+      this.ledHadir = false;
+      this.ledJson = null;
+      if (s.led !== 'putus') this.atur({ led: 'putus', pesan: 'Layar LED tertutup. Tekan L untuk membukanya lagi.' });
+      return;
+    }
+    this.ledSepi = (this.ledSepi || 0) + 1;
+    const diam = s.led === 'membuka' ? this.ledSepi >= 30 : this.ledTampak && this.ledSepi >= 8;
+    if (diam && s.led !== 'macet') this.atur({ led: 'macet', pesan: 'Layar LED tidak menjawab. Tekan L untuk memuat ulang.' });
   }
 
   // ---------- suara: gendang saat tangan menempel, gong saat puncak ----------
@@ -293,7 +508,8 @@ export default class Konsol extends React.Component {
       sisa = this.sisa(s),
       tema = cariTema(this.kini.tema),
       tombol = tema.tombol,
-      kunci = s.fase === 'tahan' || s.fase === 'hitung';
+      kunci = s.fase === 'tahan' || s.fase === 'hitung',
+      perluTindakan = ['jendela', 'tertutup', 'macet', 'putus'].includes(s.led); // tombol LED menyala kuning
     const urut = [
       ['siaga', 'Siaga'],
       ['tempel', 'Tempel tangan'],
@@ -330,6 +546,10 @@ export default class Konsol extends React.Component {
       gelapkan: () => this.atur({ gelap: !s.gelap }),
       bisukan: () => this.atur({ suara: !s.suara }),
       penuhkan: () => this.atur({ penuh: true }),
+      bukaLed: () => this.bukaLed(),
+      labelLed: TOMBOL_LED[s.led],
+      ledPenuh: s.led === 'penuh',
+      hemat: ['jendela', 'penuh', 'tertutup', 'macet'].includes(s.led),
       mulaiUlang: () => this.mulaiUlang(),
       batalUlang: () => this.batalUlang(),
       menahan: s.menahan,
@@ -350,8 +570,6 @@ export default class Konsol extends React.Component {
       teksTombol: tunggu ? '#eceae6' : tombol[1],
       tempatLayar: this.aktif(s),
       tema,
-      temaCap: s.tema === 'cap',
-      temaLain: s.tema !== 'cap',
       namaTema: tema.nama,
       pilihan: daftarTema.map((t) => ({
         nama: t.nama,
@@ -396,7 +614,10 @@ export default class Konsol extends React.Component {
       posisiLayar: s.penuh ? 'fixed' : 'relative',
       lapisLayar: s.penuh ? 50 : 0,
       lebarLayar: s.penuh ? 'min(100vw, 177.78vh)' : '100%',
-      kursorLayar: s.penuh ? 'none' : 'auto'
+      kursorLayar: s.penuh ? 'none' : 'auto',
+      latarLed: perluTindakan ? '#ffd27a' : 'transparent',
+      teksLed: perluTindakan ? '#1a1408' : '#eceae6',
+      tepiLed: perluTindakan ? '#ffd27a' : '#3a3d42'
     };
   }
 
@@ -437,20 +658,16 @@ export default class Konsol extends React.Component {
               }}
             >
               <div style={{ width: v.lebarLayar }}>
-                {v.temaCap && (
-                  <CapTangan fase={v.fase} hitung={v.hitung} acara={v.acara} tempat={v.tempatLayar} gelap={v.gelap} onSentuh={v.sentuh} />
-                )}
-                {v.temaLain && (
-                  <LayarTema
-                    tema={v.tema}
-                    fase={v.fase}
-                    hitung={v.hitung}
-                    acara={v.acara}
-                    tempat={v.tempatLayar}
-                    gelap={v.gelap}
-                    onSentuh={v.sentuh}
-                  />
-                )}
+                <Layar
+                  tema={v.tema}
+                  fase={v.fase}
+                  hitung={v.hitung}
+                  acara={v.acara}
+                  tempat={v.tempatLayar}
+                  gelap={v.gelap}
+                  onSentuh={v.sentuh}
+                  hemat={v.hemat}
+                />
               </div>
             </div>
           </div>
@@ -757,6 +974,29 @@ export default class Konsol extends React.Component {
           aria-label="Tombol darurat dan tampilan"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))', gap: '10px' }}
         >
+          <button
+            type="button"
+            onClick={v.bukaLed}
+            aria-pressed={v.ledPenuh}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              minHeight: '52px',
+              padding: '8px 14px',
+              border: `1px solid ${v.tepiLed}`,
+              borderRadius: '8px',
+              background: v.latarLed,
+              color: v.teksLed,
+              font: 'inherit',
+              fontWeight: 600,
+              textAlign: 'left',
+              cursor: 'pointer'
+            }}
+          >
+            <kbd style={{ font: 'inherit', fontWeight: 700, minWidth: '20px' }}>L</kbd>
+            <span>{v.labelLed}</span>
+          </button>
           <button
             type="button"
             onClick={v.semua}

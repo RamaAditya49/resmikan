@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Layar peresmian yang dikendalikan dari papan ketik, bukan video.",
+  "license": "Apache-2.0",
+  "author": "Rama Aditya",
+  "homepage": "https://github.com/RamaAditya49/resmikan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RamaAditya49/resmikan.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

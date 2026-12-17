@@ -234,8 +234,11 @@ export default class LayarTema extends React.Component {
     if (!this.hidup || !this.G) return;
     const k = this.keadaan(),
       kini = performance.now(),
-      s = k.tema,
-      langsung = this.mq.matches;
+      s = k.tema;
+    // layar LED yang baru tersambung langsung menampilkan hasil akhir tahap ini, tanpa memutar ulang
+    const awal = !this.sudahSinkron;
+    this.sudahSinkron = true;
+    const langsung = this.mq.matches || (awal && !!this.props.langsung);
     const akhir = k.fase === 'puncak' || k.fase === 'foto';
     this.huruf(k.tema);
     this.pasangGambar(k.tema);
@@ -275,13 +278,23 @@ export default class LayarTema extends React.Component {
       );
     }
     // bahan puncak disiapkan selagi menahan, supaya aba-aba terakhir langsung dijawab
+    // satu pekerjaan tiap ketukan jam, supaya dua jendela yang berbagi satu prosesor tidak tersendat
     clearTimeout(this.jamSiap);
-    if (k.fase === 'tahan')
-      this.jamSiap = setTimeout(() => {
+    if (k.fase === 'tahan') {
+      const kerja = [
+        [k.tema.id + '|j|' + k.acara, () => this.petaJudul(k.acara, s)],
+        ...Array.from({ length: acara.hitungMulai }, (_, i) => i + 1).map((n) => [k.tema.id + '|' + n, () => this.petaAngka(n, s)])
+      ];
+      const jalan = () => {
         if (!this.hidup) return;
-        this.petaTeks(k.tema.id + '|j|' + k.acara, () => this.petaJudul(k.acara, s));
-        Array.from({ length: acara.hitungMulai }, (_, i) => i + 1).forEach((n) => this.petaTeks(k.tema.id + '|' + n, () => this.petaAngka(n, s)));
-      }, 900);
+        const j = kerja.findIndex((x) => !this.peta[x[0]]);
+        if (j < 0) return;
+        this.petaTeks(kerja[j][0], kerja[j][1]);
+        kerja.splice(j, 1);
+        if (kerja.length) this.jamSiap = setTimeout(jalan, 120);
+      };
+      this.jamSiap = setTimeout(jalan, 900);
+    }
     clearTimeout(this.jamStatus);
     if (k.tema.statusTangan && k.fase !== 'siaga') {
       const baru = Object.keys(this.cap).some((i) => kini - this.cap[i] < 1900);
@@ -300,13 +313,15 @@ export default class LayarTema extends React.Component {
       g = G.g,
       k = this.k,
       tenang = this.mq.matches;
-    if (k.fase === 'siaga' && this.terakhir && kini - this.terakhir < 30) {
+    // pratinjau hemat dan layar siaga cukup 30 bingkai per detik
+    if ((k.fase === 'siaga' || this.props.hemat) && this.terakhir && kini - this.terakhir < 30) {
       this.rafId = requestAnimationFrame((t) => this.gambar(t));
       return;
     }
     if (this.terakhir) {
       const d = kini - this.terakhir;
-      if (d > 26 && d < 90 && k.fase !== 'siaga') {
+      if (this.props.hemat) this.lambat = 0;
+      else if (d > 26 && d < 90 && k.fase !== 'siaga') {
         if (++this.lambat > 40 && this.mutu > 0.5) {
           this.mutu -= 0.1;
           this.lambat = 0;
@@ -314,7 +329,7 @@ export default class LayarTema extends React.Component {
       } else if (this.lambat > 0) this.lambat -= 0.5;
     }
     this.terakhir = kini;
-    const S = this.mutu,
+    const S = this.props.hemat ? 0.4 : this.mutu,
       w = Math.round(1920 * S),
       h = Math.round(1080 * S);
     if (this.lukis.width !== w || this.lukis.height !== h) {

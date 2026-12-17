@@ -1,8 +1,10 @@
 # Aturan kerja di repo ini
 
 - Baca `internal/docs/blueprint.md` dulu. Pakai skill `rama-aditya-workflows` untuk tiap perubahan.
-- Jalankan build, test, dev server, dan rekam GIF di `server-ci`, bukan di mesin Rama.
-- Jangan simpan hasil riset di repo ini. Keputusan Rama, 2026-12-17.
+- Jalankan `npm run build` dan `npm test` sebelum mengirim perubahan. Keduanya berat, jadi pakai mesin build kalau ada.
+- Jangan simpan hasil riset di repo ini.
+- Repo ini publik. Jangan tulis rahasia, data pribadi, nama mesin, atau urusan bisnis di berkas mana pun.
+- Jangan hapus `LICENSE`, `NOTICE`, atau komentar sumber di `index.html`.
 - Jangan tulis nama klien, pejabat asli, atau acara asli di kode, contoh, dan dokumen. Pakai nama contoh.
 - Tulisan di layar memakai Bahasa Indonesia biasa. Jangan tampilkan istilah teknis ke operator atau tamu.
 - Aplikasi harus tetap jalan dari `file://` tanpa internet. Jangan menambah aset dari CDN.
