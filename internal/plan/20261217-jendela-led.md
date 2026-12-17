@@ -1,7 +1,7 @@
 ---
 type: plan
 id: 20261217-jendela-led
-status: in-progress    # draft | in-progress | blocked | done
+status: done    # draft | in-progress | blocked | done
 spec: internal/spec/20261217-jendela-led.md
 created: 2026-12-17
 updated: 2026-12-17
