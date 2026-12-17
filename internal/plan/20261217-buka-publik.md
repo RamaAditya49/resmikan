@@ -1,7 +1,7 @@
 ---
 type: plan
 id: 20261217-buka-publik
-status: in-progress    # draft | in-progress | blocked | done
+status: done    # draft | in-progress | blocked | done
 spec: internal/spec/20261217-buka-publik.md
 created: 2026-12-17
 updated: 2026-12-17
@@ -15,9 +15,9 @@ Pakai Apache 2.0, karena bagian 4(d) mewajibkan isi `NOTICE` ikut dibagikan. MIT
 
 ## Langkah
 
-- [ ] 1. Tambah lisensi dan cantuman — berkas: `LICENSE`, `NOTICE`, `README.md`, `package.json`, `index.html` — AC: AC-01 — verifikasi: `gh repo view --json licenseInfo`
-- [ ] 2. Hapus nama mesin dan urusan bisnis dari dokumen — berkas: `AGENTS.md`, `internal/` — AC: AC-02 — verifikasi: `git grep`
-- [ ] 3. Push, lalu ubah visibilitas — berkas: tidak ada — AC: AC-03 — verifikasi: `curl` tanpa login
+- [x] 1. Tambah lisensi dan cantuman — berkas: `LICENSE`, `NOTICE`, `README.md`, `package.json`, `index.html` — AC: AC-01 — verifikasi: `gh repo view --json licenseInfo`
+- [x] 2. Hapus nama mesin dan urusan bisnis dari dokumen — berkas: `AGENTS.md`, `internal/` — AC: AC-02 — verifikasi: `git grep`
+- [x] 3. Push, lalu ubah visibilitas — berkas: tidak ada — AC: AC-03 — verifikasi: `curl` tanpa login
 
 ## Risiko dan rollback
 
@@ -26,3 +26,4 @@ Pakai Apache 2.0, karena bagian 4(d) mewajibkan isi `NOTICE` ikut dibagikan. MIT
 ## Log progres
 
 - 2026-12-17: plan dibuat.
+- 2026-12-17: repo dibuka ke publik dan dicek tanpa login.
