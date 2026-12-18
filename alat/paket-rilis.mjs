@@ -45,9 +45,7 @@ for (const n of nama) {
 
 const kepala =
   'Komponen pihak lain yang ikut di index.html, beserta teks lisensinya.\nThird-party components bundled in index.html, with their license texts.\n';
-const isiLisensi = crlf(
-  [kepala, ...lisensi.map((l) => `${'='.repeat(72)}\n${l.name} ${l.version} (${l.license})\n\n${l.teks}\n`)].join('\n')
-);
+const isiLisensi = crlf([kepala, ...lisensi.map((l) => `${'='.repeat(72)}\n${l.name} ${l.version} (${l.license})\n\n${l.teks}\n`)].join('\n'));
 
 // Susun folder rilis/resmikan.
 await rm(rilis, { recursive: true, force: true });
