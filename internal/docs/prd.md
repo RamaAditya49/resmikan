@@ -1,7 +1,7 @@
 ---
 type: prd
 status: current          # draft | current | stale
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # PRD: Resmikan
@@ -34,10 +34,11 @@ Video peresmian berjalan menurut waktunya sendiri. Operator tidak bisa menunggu 
 | F-03 | Pengaturan lewat `acara.js` | must | live | FR-006, FR-007 |
 | F-04 | Gelapkan layar dan tampilkan layar saja | must | live | FR-008 |
 | F-05 | Jendela layar terpisah untuk LED | should | live | FR-009 sampai FR-015 |
+| F-06 | Unduhan zip siap pakai, tanpa Node.js | should | live | Tidak ada. Perilaku aplikasi tidak berubah |
 
 ## Alur pengguna utama
 
-1. Operator membuka `index.html`, lalu menekan `L` dua kali untuk menampilkan layar LED penuh.
+1. Operator mengunduh dan mengekstrak `resmikan.zip`, membuka `index.html`, lalu menekan `L` dua kali untuk menampilkan layar LED penuh.
 2. Operator menekan `Spasi` saat tamu maju, lalu menekan angka saat tangan menempel.
 3. Operator menekan `Spasi` untuk hitungan, puncak, dan mode foto.
 
@@ -58,7 +59,7 @@ Video peresmian berjalan menurut waktunya sendiri. Operator tidak bisa menunggu 
 
 | Milestone | Isi | Target tanggal | Status |
 |-----------|-----|----------------|--------|
-| 0.1.0 | F-01 sampai F-05 | 2026-12-17 | selesai |
+| 0.1.0 | F-01 sampai F-06, rilis GitHub `v0.1.0` | 2026-12-18 | selesai |
 
 ## Pertanyaan terbuka
 

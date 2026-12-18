@@ -1,6 +1,6 @@
 ---
 type: docs-index
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Dokumen pusat
@@ -10,9 +10,9 @@ Perbarui dokumen yang terdampak di setiap pekerjaan. Lalu perbarui kolom "Diperb
 
 | Dokumen | Isi | Status | Diperbarui |
 |---------|-----|--------|------------|
-| [blueprint.md](blueprint.md) | Peta satu halaman: apa, untuk siapa, stack, struktur, deploy | current | 2026-12-17 |
+| [blueprint.md](blueprint.md) | Peta satu halaman: apa, untuk siapa, stack, struktur, deploy | current | 2026-12-18 |
 | [brd.md](brd.md) | Kebutuhan bisnis: tujuan, stakeholder, aturan bisnis, KPI | draft | 2026-12-17 |
-| [prd.md](prd.md) | Kebutuhan produk: pengguna, masalah, fitur, prioritas | current | 2026-12-17 |
+| [prd.md](prd.md) | Kebutuhan produk: pengguna, masalah, fitur, prioritas | current | 2026-12-18 |
 | [frd.md](frd.md) | Kebutuhan fungsional dalam EARS, dengan ID FR tetap | current | 2026-12-17 |
 | [erd.md](erd.md) | Model data: entitas, field, relasi | current | 2026-12-17 |
 

@@ -15,9 +15,9 @@ Skrip `alat/paket-rilis.mjs` menyalin isi `dist`, `LICENSE`, dan `NOTICE` ke `ri
 
 ## Langkah
 
-- [ ] 1. Skrip paket, teks cara pakai, `npm run paket`, `rilis/` di `.gitignore` — berkas: `alat/paket-rilis.mjs`, `alat/baca-dulu.txt`, `package.json`, `.gitignore` — AC: AC-01, AC-02, AC-03 — verifikasi: `unzip -l`, `unzip -t`, jalankan tanpa `dist`
-- [ ] 2. Uji bisa memakai folder lain — berkas: `uji/bantu.mjs` — AC: AC-05 — verifikasi: `RESMIKAN_FOLDER=... npm test`
-- [ ] 3. Dokumen — berkas: `README.md`, `docs/PANDUAN-UBAH.md`, `AGENTS.md`, `NOTICE`, `internal/docs/` — AC: AC-06 — verifikasi: baca ulang
+- [x] 1. Skrip paket, teks cara pakai, `npm run paket`, `rilis/` di `.gitignore` — berkas: `alat/paket-rilis.mjs`, `alat/baca-dulu.txt`, `package.json`, `.gitignore` — AC: AC-01, AC-02, AC-03 — verifikasi: `unzip -l`, `unzip -t`, jalankan tanpa `dist`
+- [x] 2. Uji bisa memakai folder lain — berkas: `uji/bantu.mjs` — AC: AC-05 — verifikasi: `RESMIKAN_FOLDER=... npm test`
+- [x] 3. Dokumen — berkas: `README.md`, `docs/PANDUAN-UBAH.md`, `AGENTS.md`, `NOTICE`, `internal/docs/` — AC: AC-06 — verifikasi: baca ulang
 - [ ] 4. Build dan paket di mesin build, uji isi zip — berkas: tidak ada — AC: AC-01, AC-05 — verifikasi: `npm test` dengan `RESMIKAN_FOLDER`
 - [ ] 5. Terbitkan rilis `v0.1.0`, lalu unduh tanpa login dan uji lagi — berkas: tidak ada — AC: AC-04, AC-05 — verifikasi: `curl -L`, `sha256sum`
 
@@ -29,3 +29,5 @@ Skrip `alat/paket-rilis.mjs` menyalin isi `dist`, `LICENSE`, dan `NOTICE` ke `ri
 ## Log progres
 
 - 2026-12-18: plan dibuat.
+- 2026-12-18: skrip paket selesai. `systemd-run --scope` tidak meneruskan variabel lingkungan, jadi uji isi zip memakai `--setenv=RESMIKAN_FOLDER=...`.
+- 2026-12-18: `NOTICE` menyebut Scheduler, karena React DOM membawanya ke hasil build.

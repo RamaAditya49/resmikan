@@ -5,6 +5,8 @@
 **Layar peresmian yang menyala tepat saat tangan menempel.**
 Bukan video. Operator mengendalikannya dari papan ketik, atau tamu menyentuh layar sentuh langsung.
 
+**[Unduh resmikan.zip](https://github.com/RamaAditya49/resmikan/releases/latest/download/resmikan.zip)** · ekstrak, lalu klik dua kali `index.html`
+
 <img src="docs/gif/komando.gif" width="760" alt="Tema Ruang komando: lima telapak tangan dipindai satu per satu, hitungan mundur 3, 2, 1, lalu gedung hologram terbangun di layar">
 
 [Pilih tema](#pilih-tema) · [Mulai](#mulai-dalam-3-langkah) · [Layar LED](#layar-led-terpisah) · [Tombol](#tombol-pintas) · [Ubah isinya](#ubah-isinya) · [Hari acara](#di-hari-acara) · [Lisensi](#lisensi)
@@ -45,28 +47,22 @@ Tekan `T` untuk berganti tema. Semua tema memakai tombol dan urutan acara yang s
 
 ## Mulai dalam 3 langkah
 
-Siapkan [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22.12 atau lebih baru, dan Google Chrome.
+Laptop acara hanya butuh Google Chrome. Tidak perlu internet, Git, atau Node.js.
 
-```bash
-git clone https://github.com/RamaAditya49/resmikan.git && cd resmikan
-```
+1. Unduh **[resmikan.zip](https://github.com/RamaAditya49/resmikan/releases/latest/download/resmikan.zip)**.
+2. Klik kanan zip, lalu pilih **Ekstrak Semua**.
+3. Buka folder `resmikan`, lalu klik dua kali `index.html`.
 
-```bash
-npm install
-```
-
-```bash
-npm run build
-```
-
-Lalu buka `dist/index.html` dengan klik dua kali. Selesai.
-
-Folder `dist` berisi dua berkas. Salin keduanya ke laptop acara. Laptop itu hanya butuh Chrome, tanpa internet dan tanpa Node.js.
+Salin seluruh folder `resmikan` ke laptop acara. Isinya:
 
 | Berkas | Isi |
 |---|---|
 | `index.html` | Seluruh aplikasi: kode, gambar, dan huruf |
 | `acara.js` | Judul, nama, jumlah tangan, dan tema. Bisa diubah kapan saja |
+| `BACA-DULU.txt` | Cara membuka dan tombol utama |
+| `LICENSE`, `NOTICE`, `LISENSI-PIHAK-LAIN.txt` | Lisensi. Sertakan saat Anda membagikan folder ini |
+
+Mau mengganti gambar, huruf, atau bentuk tangan? Build sendiri dari kode. Lihat [Untuk pengembang](#untuk-pengembang).
 
 ## Urutan acara
 
@@ -153,7 +149,7 @@ Panduan lengkap dengan contoh: **[docs/PANDUAN-UBAH.md](docs/PANDUAN-UBAH.md)**
 
 ## Di hari acara
 
-1. Salin folder `dist` ke laptop utama dan laptop cadangan.
+1. Salin folder `resmikan` ke laptop utama dan laptop cadangan. Kalau Anda build sendiri, salin folder `dist`.
 2. Cabut internet, lalu buka `index.html`. Pastikan tulisan dan gambar muncul.
 3. Sambungkan laptop ke LED, lalu [buka layar LED](#layar-led-terpisah) dengan `L`.
 4. Matikan mode tidur, notifikasi, dan pembaruan otomatis.
@@ -168,10 +164,27 @@ Panduan lengkap dengan contoh: **[docs/PANDUAN-UBAH.md](docs/PANDUAN-UBAH.md)**
 
 ## Untuk pengembang
 
+Siapkan [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22.12 atau lebih baru, dan Google Chrome.
+
+```bash
+git clone https://github.com/RamaAditya49/resmikan.git && cd resmikan
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+Folder `dist` berisi `index.html` dan `acara.js`, sama seperti isi zip. Buka `dist/index.html` dengan klik dua kali.
+
 | Perintah | Fungsi |
 |---|---|
 | `npm run dev` | Pratinjau langsung saat mengubah kode |
 | `npm run build` | Membuat folder `dist` |
+| `npm run paket` | Membuat `rilis/resmikan.zip` dari folder `dist`, lengkap dengan lisensi |
 | `npm test` | Menjalankan acara penuh di tiap tema, tanpa internet |
 | `npm run gif` | Merekam ulang semua GIF di halaman ini. Butuh `ffmpeg` |
 | `npm run rapi` | Merapikan format kode |
@@ -204,4 +217,4 @@ https://github.com/RamaAditya49/resmikan
 
 Taruh di README, halaman "Tentang", atau dokumen yang ikut dibagikan, dan sertakan berkas [NOTICE](NOTICE). Untuk acara, cantumkan juga di susunan acara atau layar penutup kalau memungkinkan.
 
-Huruf dan pustaka pihak lain memakai lisensinya masing-masing. Daftarnya ada di [NOTICE](NOTICE).
+Huruf dan pustaka pihak lain memakai lisensinya masing-masing. Daftarnya ada di [NOTICE](NOTICE). Teks lengkapnya ada di `LISENSI-PIHAK-LAIN.txt` di dalam `resmikan.zip`.

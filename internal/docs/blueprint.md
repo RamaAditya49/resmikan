@@ -1,7 +1,7 @@
 ---
 type: blueprint
 status: current          # draft | current | stale
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Blueprint: Resmikan
@@ -41,7 +41,7 @@ flowchart LR
 | Antarmuka | React 18 | Satu halaman, tanpa server |
 | Gambar bergerak | WebGL 1 dan Canvas 2D | Lima tema WebGL, tema `cap` Canvas 2D |
 | Build | Vite 8, vite-plugin-singlefile | Kode, gambar, dan huruf menjadi satu `index.html` |
-| Test | Playwright | Membuka `dist/index.html` dari `file://` tanpa internet |
+| Test | Playwright | Membuka `dist/index.html` atau isi zip (`RESMIKAN_FOLDER`) dari `file://` tanpa internet |
 
 ## Struktur repo
 
@@ -53,6 +53,8 @@ flowchart LR
 | `src/layar/` | Penggambar layar, bentuk tangan, dan berkas tema |
 | `src/gambar/` | Gambar latar tiap tema |
 | `alat/rekam-gif.mjs` | Perekam GIF untuk README |
+| `alat/paket-rilis.mjs` | Pembuat `rilis/resmikan.zip`: isi `dist`, lisensi, dan teks cara pakai |
+| `alat/baca-dulu.txt` | Sumber `BACA-DULU.txt` di dalam zip |
 | `uji/` | Test alur acara, jendela LED, dan layar kedua |
 | `docs/PANDUAN-UBAH.md` | Panduan mengubah isi dan desain |
 
@@ -60,7 +62,8 @@ flowchart LR
 
 | Lingkungan | URL | Host | Cara deploy |
 |------------|-----|------|-------------|
-| Laptop acara | `dist/index.html` | Laptop lokal | Salin folder `dist` |
+| Unduhan | https://github.com/RamaAditya49/resmikan/releases/latest/download/resmikan.zip | GitHub Releases | `npm run paket`, uji isi zip, lalu `gh release create v<versi> rilis/resmikan.zip` |
+| Laptop acara | `resmikan/index.html` atau `dist/index.html` | Laptop lokal | Ekstrak zip, atau salin folder `dist` |
 
 ## Perintah penting
 
@@ -69,6 +72,8 @@ flowchart LR
 | Build | `npm run build` | Mesin build |
 | Test | `npm test` | Mesin build |
 | Rekam GIF | `npm run gif` | Mesin build |
+| Paket rilis | `npm run paket` | Mesin build |
+| Uji isi zip | `RESMIKAN_FOLDER=<folder>/resmikan npm test` | Mesin build |
 
 ## Integrasi luar
 

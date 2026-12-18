@@ -31,7 +31,7 @@ Layar LED yang sedang terbuka ikut berubah, baik dari meja operator maupun dari 
 
 ### Berkas `acara.js` yang mana?
 
-- **Laptop acara:** ubah `acara.js` di sebelah `index.html`.
+- **Laptop acara atau folder hasil unduhan:** ubah `acara.js` di sebelah `index.html`.
 - **Folder kode ini:** ubah `public/acara.js`. Build berikutnya menyalin berkas itu ke `dist/`.
 
 `npm run build` menimpa `dist/acara.js`. Simpan pengaturan penting di `public/acara.js`.
@@ -186,7 +186,7 @@ Aplikasi menurunkan kehalusan sendiri kalau laptop tidak kuat. Kalau gerakan tet
 
 ---
 
-Mulai dari sini, setiap perubahan butuh build ulang:
+Mulai dari sini, setiap perubahan butuh build ulang. Ambil kodenya dulu dan siapkan Node.js, seperti di [README bagian Untuk pengembang](../README.md#untuk-pengembang). Lalu jalankan:
 
 ```bash
 npm run build

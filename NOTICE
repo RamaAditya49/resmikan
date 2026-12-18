@@ -14,7 +14,7 @@ kodenya, atau hasil ubahannya. Lihat bagian 4(d) di berkas LICENSE.
 ------------------------------------------------------------------------
 Komponen pihak lain yang ikut di hasil build:
 
-- React dan React DOM, lisensi MIT. https://github.com/facebook/react
+- React, React DOM, dan Scheduler, lisensi MIT. https://github.com/facebook/react
 - Huruf berikut memakai SIL Open Font License 1.1 (https://openfontlicense.org):
   - Bricolage Grotesque. https://github.com/ateliertriay/bricolage
   - Caprasimo. https://github.com/docrepair-fonts/caprasimo-fonts
@@ -23,3 +23,5 @@ Komponen pihak lain yang ikut di hasil build:
   - Marcellus. https://fonts.google.com/specimen/Marcellus
   - Syne. https://gitlab.com/bonjour-monde/fonderie/syne-typeface
   - Yeseva One. https://fonts.google.com/specimen/Yeseva+One
+
+Teks lisensi lengkap ada di LISENSI-PIHAK-LAIN.txt di dalam resmikan.zip.
