@@ -16,6 +16,7 @@
     "build": "vite build",
     "test": "playwright test --workers=4",
     "gif": "node alat/rekam-gif.mjs",
+    "paket": "node alat/paket-rilis.mjs",
     "rapi": "prettier --write \"src/**/*.{js,jsx}\" \"alat/*.mjs\" \"uji/*.mjs\" playwright.config.mjs vite.config.js"
   },
   "prettier": {

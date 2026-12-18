@@ -1,0 +1,50 @@
+RESMIKAN
+Layar peresmian yang dikendalikan dari papan ketik, bukan video.
+
+
+CARA MEMBUKA
+
+1. Ekstrak zip ini dulu. Klik kanan zip, lalu pilih "Ekstrak Semua" (Extract All).
+2. Buka folder resmikan, lalu klik dua kali index.html.
+3. Kalau halaman tidak terbuka di Google Chrome, klik kanan index.html,
+   pilih "Buka dengan" (Open with), lalu pilih Google Chrome.
+
+Laptop acara tidak butuh internet. Salin seluruh folder resmikan ke laptop itu.
+
+
+TOMBOL UTAMA
+
+Spasi           Lanjut ke tahap berikutnya
+1 sampai 8      Tangan nomor itu menempel. Tekan lagi untuk melepas
+A               Semua tangan menempel sekaligus
+Backspace       Mundur satu langkah
+L               Buka layar LED di layar kedua. Tekan lagi supaya penuh
+T               Ganti tema
+B               Gelapkan layar. Tekan lagi untuk menyalakan
+M               Suara menyala atau mati
+R, tahan 1 detik  Ulang dari awal
+
+Untuk layar LED: tekan Windows + P, lalu pilih "Perluas" (Extend) sebelum menekan L.
+
+
+MENGUBAH JUDUL, NAMA, DAN TEMA
+
+Buka acara.js dengan Notepad. Ubah tulisan di antara tanda kutip, simpan,
+lalu muat ulang halaman.
+
+Panduan lengkap:
+https://github.com/RamaAditya49/resmikan/blob/main/docs/PANDUAN-UBAH.md
+
+
+SEBELUM HARI ACARA
+
+Lakukan gladi di laptop, layar LED, dan layar sentuh yang sama dengan hari acara.
+
+
+LISENSI
+
+Bebas dipakai, diubah, dibagikan, dan dijual dengan lisensi Apache 2.0.
+Saat Anda membagikan aplikasi ini atau hasil ubahannya, sertakan berkas
+LICENSE, NOTICE, dan LISENSI-PIHAK-LAIN.txt.
+
+Sumber: https://github.com/RamaAditya49/resmikan

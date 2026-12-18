@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const dist = resolve('dist');
+// Folder yang diuji: hasil build, atau isi zip yang sudah diekstrak (RESMIKAN_FOLDER).
+export const dist = resolve(process.env.RESMIKAN_FOLDER || 'dist');
 export const tahap = (page) => page.locator('h1');
 
 // Mengumpulkan semua error konsol, error halaman, dan permintaan ke internet dari satu halaman.
